@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me | Learning Security Through Practice</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/transitions.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            color: #fff;
+        }
+        
+        .punchline {
+            text-align: center;
+            margin: 3rem 0;
+            position: relative;
+            padding: 2rem;
+        }
+        
+        .punchline h2 {
+            font-size: 2.5rem;
+            margin: 0;
+            background: linear-gradient(90deg, #00ff95, #00a8ff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            letter-spacing: 1px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .punchline h2:after {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 3px;
+            background: linear-gradient(90deg, #00ff95, #00a8ff);
+            bottom: -10px;
+            left: 20%;
+            border-radius: 2px;
+        }
+        
+        .bio-card {
+            background: rgba(10, 10, 15, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin: 3rem 0;
+            border: 1px solid rgba(0, 255, 149, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .bio-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+        
+        .bio {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            color: #e0e0e0;
+        }
+        
+        .skills-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+        
+        .skill-tile {
+            background: rgba(20, 20, 30, 0.8);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid rgba(0, 255, 149, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .skill-tile:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #00ff95, #00a8ff);
+        }
+        
+        .skill-tile:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border-color: rgba(0, 255, 149, 0.3);
+        }
+        
+        .skill-tile h3 {
+            color: #00ff95;
+            font-size: 1.5rem;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .skill-tile h3:after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background: #00a8ff;
+            bottom: -8px;
+            left: 0;
+            border-radius: 2px;
+        }
+        
+        .skill-tile ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .skill-tile li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.8rem;
+            position: relative;
+            color: #c0c0c0;
+            transition: all 0.3s ease;
+        }
+        
+        .skill-tile li:before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: #00a8ff;
+            font-size: 1.2rem;
+            line-height: 1;
+        }
+        
+        .skill-tile li:hover {
+            color: #fff;
+            transform: translateX(5px);
+        }
+        
+        @media (max-width: 768px) {
+            .about-container {
+                padding: 1.5rem;
+            }
+            
+            .skills-showcase,
+            .skills-container {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .punchline {
+                padding: 1.5rem 1rem;
+                margin: 2rem 0;
+            }
+            
+            .punchline h2 {
+                font-size: 1.8rem;
+            }
+            
+            .bio-card {
+                padding: 1.5rem;
+                margin: 2rem 0;
+            }
+            
+            .bio {
+                font-size: 1rem;
+                line-height: 1.7;
+            }
+            
+            .skill-tile,
+            .skill-category {
+                padding: 1.5rem;
+            }
+            
+            .skill-tile h3,
+            .skill-category h2 {
+                font-size: 1.3rem;
+            }
+        }
+        
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .skill-category {
+            background: rgba(20, 20, 30, 0.7);
+            border-radius: 10px;
+            padding: 1.5rem;
+            border: 1px solid rgba(0, 255, 149, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .skill-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 255, 149, 0.1);
+        }
+        
+        .skill-category h2 {
+            color: #00ff95;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            border-bottom: 2px solid #00a8ff;
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+        
+        .skill-category ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .skill-category li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .skill-category li:before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #00a8ff;
+        }
+        
+        @media (max-width: 480px) {
+            .about-container {
+                padding: 1.25rem 1rem;
+            }
+            
+            .punchline {
+                padding: 1.25rem 0.85rem;
+                margin: 1.5rem 0;
+            }
+            
+            .punchline h2 {
+                font-size: 1.5rem;
+            }
+            
+            .bio-card {
+                padding: 1.25rem;
+                margin: 1.5rem 0;
+            }
+            
+            .bio {
+                font-size: 0.95rem;
+                line-height: 1.7;
+            }
+            
+            .skills-showcase,
+            .skills-container {
+                gap: 1.25rem;
+                margin: 1.5rem 0;
+            }
+            
+            .skill-tile,
+            .skill-category {
+                padding: 1.25rem;
+            }
+            
+            .skill-tile h3,
+            .skill-category h2 {
+                font-size: 1.2rem;
+                margin-bottom: 0.85rem;
+            }
+            
+            .skill-tile ul,
+            .skill-category ul {
+                font-size: 0.9rem;
+            }
+            
+            .skill-tile li,
+            .skill-category li {
+                font-size: 0.9rem;
+                padding-left: 1.5rem;
+                margin-bottom: 0.65rem;
+            }
+        }
+        
+        @media (max-width: 360px) {
+            .punchline h2 {
+                font-size: 1.35rem;
+            }
+            
+            .bio {
+                font-size: 0.9rem;
+            }
+            
+            .skill-tile,
+            .skill-category {
+                padding: 1rem;
+            }
+            
+            .skill-tile h3,
+            .skill-category h2 {
+                font-size: 1.1rem;
+            }
+        }
+    </style>    <link rel="stylesheet" href="../css/vhs-effects.css">
+
+</head>
+ <body>
+     <!-- VHS Effects Overlay -->
+     <div class="vhs-overlay"></div>
+     <div class="crt"></div>
+     <div class="color-bleed"></div>
+ 
+     <!-- Navigation -->
+     <nav class="navbar">
+         <div class="logo">
+             <a href="../index.html">
+                 <span class="cyber-text">Ashbeel</span><span class="pro-text">Zai</span>
+             </a>
+         </div>
+         <button class="menu-toggle" aria-label="Toggle navigation menu">
+             <span></span>
+             <span></span>
+             <span></span>
+         </button>
+         <ul class="nav-links">
+             <li><a href="../index.html">HOME</a></li>
+             <li><a href="about.html" class="active">ABOUT</a></li>
+             <li><a href="projects.html">PROJECTS</a></li>
+             <li><a href="contact.html" class="contact-btn">CONTACT</a></li>
+             <li><a href="achievements.html">ACHIEVEMENTS</a></li>
+         </ul>
+         <div class="hamburger">
+             <div class="line"></div>
+             <div class="line"></div>
+             <div class="line"></div>
+         </div>
+     </nav>
+
+    <div class="about-container">
+        <!-- Punchline -->
+        <div class="punchline" data-aos="fade-up">
+            <h2>Learning Security, One Step at a Time</h2>
+        </div>
+        
+        <!-- Bio Card -->
+        <div class="bio-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="bio">
+                <p>Hi, I'm Ashbeel. I'm on a journey to understand how things work by taking them apart and putting them back together. My fascination with cybersecurity started when I realized how much there is to learn about how systems function and, more importantly, how they can be broken.</p>
+                
+                <p>I spend my time working through CTF challenges, setting up vulnerable labs to practice on, and documenting what I learn along the way. I believe in learning by doing, which means I'm often breaking things (safely, in controlled environments) to understand how they work.</p>
+                
+                <p>This isn't about being an expert—it's about the process of learning. Every day is an opportunity to discover something new, whether it's a new tool, a different approach to problem-solving, or understanding the latest security vulnerabilities.</p>
+            </div>
+        </div>
+        
+        <!-- Skills Showcase -->
+        <div class="skills-showcase">
+            <!-- SOC Analyst Skills -->
+            <div class="skill-tile" data-aos="fade-up" data-aos-delay="150">
+                <h3><i class="fas fa-shield-alt"></i> Currently Learning</h3>
+                <ul>
+                    <li>Linux fundamentals and system administration</li>
+                    <li>Networking concepts and protocols</li>
+                    <li>Basic penetration testing methodologies</li>
+                    <li>Using tools like Wireshark and Nmap</li>
+                    <li>Understanding common vulnerabilities</li>
+                    <li>Secure coding practices</li>
+                    <li>Documenting my learning journey</li>
+                </ul>
+            </div>
+            
+            <!-- Penetration Testing -->
+            <div class="skill-tile" data-aos="fade-up" data-aos-delay="200">
+                <h3><i class="fas fa-user-secret"></i> Practice Areas</h3>
+                <ul>
+                    <li>Capture The Flag challenges</li>
+                    <li>Home lab experiments</li>
+                    <li>Security tools exploration</li>
+                    <li>Basic scripting for automation</li>
+                    <li>Reading security write-ups</li>
+                    <li>Participating in security communities</li>
+                    <li>Breaking things (safely) to learn</li>
+                </ul>
+            </div>
+            
+            <!-- ISSO & Compliance -->
+            <div class="skill-tile" data-aos="fade-up" data-aos-delay="250">
+                <h3><i class="fas fa-clipboard-check"></i> Learning Approach</h3>
+                <ul>
+                    <li>Hands-on practice first</li>
+                    <li>Documenting my learning</li>
+                    <li>Learning from mistakes</li>
+                    <li>Breaking down complex topics</li>
+                    <li>Building projects to apply knowledge</li>
+                    <li>Staying curious and asking why</li>
+                    <li>Sharing knowledge with others</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/script.js"></script>
+    <script src="../js/transitions.js"></script>
+    <script src="../js/mobile-menu.js"></script>
+</body>
+</html>

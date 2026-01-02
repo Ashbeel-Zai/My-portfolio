@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashbeel | Learning Security, One Step at a Time</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/transitions.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Roboto:wght@300;400;500&family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/vhs-effects.css">
+</head>
+<body>
+    <!-- VHS Effects Overlay -->
+    <div class="vhs-overlay"></div>
+    <div class="crt"></div>
+    <div class="color-bleed"></div>
+
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <a href="./index.html">
+                <span class="cyber-text">Ashbeel</span><span class="pro-text">Zai</span>
+            </a>
+        </div>
+        <button class="menu-toggle" aria-label="Toggle navigation menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul class="nav-links">
+            <li><a href="./index.html" class="active">HOME</a></li>
+            <li><a href="./html/about.html">ABOUT</a></li>
+            <li><a href="./html/projects.html">PROJECTS</a></li>
+            <li><a href="./html/contact.html" class="contact-btn">CONTACT</a></li>
+            <li><a href="./html/achievements.html">ACHIEVEMENTS</a></li>
+        </ul>
+        <div class="hamburger">
+            <div class="line"></div>
+            <div class="line"></div>
+            <div class="line"></div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <!-- Animated Background Elements -->
+        <div class="cyber-bg">
+            <div class="stars"></div>
+            <div class="particles"></div>
+            <div class="matrix-rain"></div>
+            <div class="network-lines"></div>
+            <div class="holographic-grid"></div>
+        </div>
+        
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="glitch" data-text="Ashbeel">Ashbeel</h1>
+                <p class="tagline">Cybersecurity Specialist & Ethical Hacker</p>
+                <p class="intro-text">Securing the digital frontier through ethical hacking, penetration testing, and continuous learning in cybersecurity.</p>
+                <div class="cta-buttons">
+                    <a href="html/projects.html" class="btn primary">Explore My Work</a>
+                    <a href="html/contact.html" class="btn secondary">Get in Touch</a>
+                </div>
+            </div>
+            
+            <div class="hero-terminal">
+                <div class="terminal-window">
+                    <div class="terminal-header">
+                        <div class="terminal-buttons">
+                            <span class="red"></span>
+                            <span class="yellow"></span>
+                            <span class="green"></span>
+                        </div>
+                        <div class="terminal-title">ashbeel@cybersec:~</div>
+                    </div>
+                    <div class="terminal-body" id="terminal">
+                        <div class="terminal-line"><span class="user">visitor@ashbeel</span><span class="at">:</span><span class="path">~</span><span class="prompt">$</span> <span class="command">whoami</span></div>
+                        <div class="output">ashbeel</div>
+                        <div class="terminal-line"><span class="user">visitor@ashbeel</span><span class="at">:</span><span class="path">~</span><span class="prompt">$</span> <span class="command">cat about_me.txt</span></div>
+                        <div class="output">Cybersecurity Specialist | Ethical Hacker | CTF Player</div>
+                        <div class="output">Specializing in: Web App Security, Network Security, Penetration Testing</div>
+                        <div class="terminal-line"><span class="user">visitor@ashbeel</span><span class="at">:</span><span class="path">~</span><span class="prompt">$</span> <span class="typing">find /skills -type f -name "*.md" | xargs cat</span><span class="cursor">█</span></div>
+                        <div id="skills-output"></div>
+                    </div>
+                </div>
+                <div class="terminal-glow"></div>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <span>Scroll Down</span>
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 Ashbeel. Learning in public.</p>
+    </footer>
+
+    <!-- Mobile menu functionality is handled by mobile-menu.js -->
+    <script src="js/script.js"></script>
+    <script src="js/vhs-effects.js"></script>
+    <script src="js/mobile-menu.js"></script>
+    <script src="js/terminal.js"></script>
+    <script src="js/transitions.js"></script>
+</body>
+</html>
